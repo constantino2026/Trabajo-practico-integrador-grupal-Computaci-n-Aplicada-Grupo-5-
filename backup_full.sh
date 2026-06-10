@@ -32,10 +32,10 @@ fi
 
 nombre_base=$(basename "$origen")
 
-destino_final="$destino/${nombre_base}_bkp_$fecha.tar.gz"
+destino_final="$destino/"$nombre_base"_bkp_$fecha.tar.gz"
 
 if [ "$origen" == "/var" ] || [ "$origen" == "/var/" ]; then
-    tar -cf "$destino_final" -L 102400 -M --new-volume-script='echo "n $TAR_ARCHIVE-$TAR_VOLUME"' "$origen" 2>/dev/null
+    tar -czf - "$origen" | split -b 100M - "$destino_final.part_" 2>/dev/null
     gzip "$destino_final"* 2>/dev/null
 else
 
